@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+/*
+ * AstraAI — sistema visual
+ * Modo escuro prioritário, baixo brilho e contraste confortável (WCAG AA sem branco puro).
+ */
+@theme {
+  --color-night: #080d19;      /* fundo */
+  --color-deep: #101b31;       /* superfícies */
+  --color-deep-2: #15223d;     /* superfícies elevadas */
+  --color-line: rgb(234 240 250 / 0.08);
+  --color-line-strong: rgb(234 240 250 / 0.14);
+  --color-electric: #437bff;   /* ação principal */
+  --color-violet: #8067ff;     /* IA / Astra */
+  --color-teal: #34d6c5;       /* sucesso / memória */
+  --color-soft: #eaf0fa;       /* texto principal */
+  --color-muted: #9aa8c2;      /* texto secundário */
+  --color-faint: #6b7896;      /* texto terciário */
+  --color-warn: #f2b860;
+  --color-danger: #f07178;
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --radius-card: 14px;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-night);
+  color: var(--color-soft);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-image: radial-gradient(1200px 600px at 85% -10%, rgb(128 103 255 / 0.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(67 123 255 / 0.05), transparent 60%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgb(128 103 255 / 0.35);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Respeita quem prefere menos movimento (e é o padrão da Astra). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@utility card {
+  @apply rounded-[var(--radius-card)] border border-line bg-deep/70 backdrop-blur-sm;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-electric text-white hover:bg-electric/85;
+}
+@utility btn-ghost {
+  @apply btn border border-line-strong text-soft hover:bg-deep-2;
+}
+@utility btn-danger {
+  @apply btn border border-danger/40 text-danger hover:bg-danger/10;
+}
+@utility input {
+  @apply w-full rounded-lg border border-line-strong bg-night/60 px-3 py-2 text-sm text-soft placeholder:text-faint focus:border-electric focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-muted;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1 rounded-full border border-line-strong px-2 py-0.5 text-[11px] font-medium text-muted;
+}
+@utility page-title {
+  @apply text-2xl font-bold tracking-tight text-soft;
+}
+
+/* Markdown das respostas */
+.prose-astra {
+  @apply text-[15px] leading-relaxed text-soft;
+}
+.prose-astra p { @apply my-2; }
+.prose-astra h1, .prose-astra h2, .prose-astra h3 { @apply mt-4 mb-2 font-bold text-soft; }
+.prose-astra h1 { @apply text-xl; }
+.prose-astra h2 { @apply text-lg; }
+.prose-astra h3 { @apply text-base; }
+.prose-astra ul { @apply my-2 list-disc pl-5; }
+.prose-astra ol { @apply my-2 list-decimal pl-5; }
+.prose-astra li { @apply my-0.5; }
+.prose-astra strong { @apply font-semibold text-white/95; }
+.prose-astra a { @apply text-electric underline underline-offset-2; }
+.prose-astra code { @apply rounded bg-night px-1.5 py-0.5 font-mono text-[13px] text-teal; }
+.prose-astra pre { @apply my-3 overflow-x-auto rounded-lg border border-line bg-night p-3; }
+.prose-astra pre code { @apply bg-transparent p-0 text-soft; }
+.prose-astra table { @apply my-3 w-full border-collapse text-sm; }
+.prose-astra th { @apply border-b border-line-strong px-3 py-2 text-left font-semibold text-muted; }
+.prose-astra td { @apply border-b border-line px-3 py-2; }
+.prose-astra blockquote { @apply my-2 border-l-2 border-violet pl-3 text-muted; }

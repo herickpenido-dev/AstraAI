@@ -1,0 +1,11 @@
+{
+  "name": "AstraAI",
+  "short_name": "Astra",
+  "description": "Assistente executiva pessoal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080D19",
+  "theme_color": "#080D19",
+  "lang": "pt-BR",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

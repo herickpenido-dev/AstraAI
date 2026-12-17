@@ -1,0 +1,20 @@
+✅ 1. Sem sessão, redireciona para a configuração inicial
+✅ 2. Token de configuração errado é recusado
+✅ 3. Cria conta do proprietário e exige MFA
+✅ 4. Rotas protegidas continuam bloqueadas antes do MFA
+✅ 5. Ativa MFA com código TOTP
+✅ 6. Painel inicial carrega com aviso de modo demonstração
+✅ 7. Configurações: salva perfil e modelo
+✅ 8. Memória: cria memória manual
+✅ 9. Projeto: cria projeto com instruções
+✅ 10. Chat no projeto: /lembrar salva memória sem custo
+✅ 11. Chat: resposta em streaming usa memórias (modo demonstração)
+✅ 12. Histórico persiste após recarregar
+✅ 13. Proteção CSRF: POST de outra origem é recusado
+✅ 14. Consumo registra as chamadas
+✅ 15. Exportação de dados (LGPD) sem segredos
+✅ 16. Módulo futuro é sinalizado como não ativo
+✅ 17. Logout encerra a sessão
+✅ 18. Login exige senha + MFA (reutilização de código: ver teste unitário)
+✅ 19. Bloqueio após 5 senhas erradas
+✅ 20. Layout responsivo (celular)
