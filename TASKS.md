@@ -7,7 +7,6 @@ Legenda: 🔴 bloqueante · 🟠 importante · 🟢 desejável · 👤 depende d
 - [ ] 🔴 Testar o chat com a chave real: streaming, cache, custo registrado, alternância Opus → Sonnet.
 - [x] Publicado na Vercel + Supabase (São Paulo), primeiro acesso com MFA concluído — 20/12/2026.
 - [ ] 👤🟠 Ativar a verificação em duas etapas nas contas da Vercel e do Supabase.
-- [ ] 👤🟠 Decidir a ativação da IA real (`ANTHROPIC_API_KEY`, custo por uso, teto mensal de US$ 30 já configurado).
 - [ ] 🟠 Códigos de recuperação do MFA (10 códigos de uso único, com hash).
 - [ ] 🟠 Backup diário: `pg_dump` criptografado via GitHub Actions para armazenamento privado.
 - [ ] 🟠 Rate limit por IP no login (borda).
