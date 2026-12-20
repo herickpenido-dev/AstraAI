@@ -35,11 +35,11 @@ describe("núcleo financeiro (portado da v0.5)", () => {
   });
 
   it("custo médio desconhecido não é inventado", () => {
-    const preview = prepareImport("Ticker;Quantidade\nITUB4;6\n", { market: "B3" });
+    const preview = prepareImport("Ticker;Quantidade\nXPTO3;6\n", { market: "B3" });
     let s = commitImport(preview, emptyState()).state;
-    s = applyTransaction({ type: "buy", date, symbol: "ITUB4", quantity: 1, price: 40 }, s);
+    s = applyTransaction({ type: "buy", date, symbol: "XPTO3", quantity: 1, price: 40 }, s);
     expect(s.holdings[0].avgCost).toBeNull();
-    expect(calculatePortfolio(withQuote(s, "B3:ITUB4:BRL", 30)).unrealized).toBeNull();
+    expect(calculatePortfolio(withQuote(s, "B3:XPTO3:BRL", 30)).unrealized).toBeNull();
   });
 
   it("rejeita venda acima da posição", () => {
