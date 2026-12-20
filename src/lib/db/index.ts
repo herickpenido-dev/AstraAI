@@ -1,13 +1,30 @@
 import "server-only";
-import { drizzle } from "drizzle-orm/postgres-js";
+import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
 import { env } from "../env";
 
-const globalForDb = globalThis as unknown as { sql?: ReturnType<typeof postgres> };
+type Db = PostgresJsDatabase<typeof schema>;
+const globalForDb = globalThis as unknown as { astraDb?: Db };
 
-const sql = globalForDb.sql ?? postgres(env().DATABASE_URL, { max: 5, prepare: false });
-if (env().NODE_ENV !== "production") globalForDb.sql = sql;
+/**
+ * Conexão criada só no primeiro uso. Assim o build de produção (que importa os
+ * módulos para analisar as rotas) não exige as variáveis de ambiente secretas.
+ */
+function getDb(): Db {
+  if (globalForDb.astraDb) return globalForDb.astraDb;
+  const sql = postgres(env().DATABASE_URL, { max: 5, prepare: false });
+  const instance = drizzle(sql, { schema });
+  globalForDb.astraDb = instance; // reaproveita o pool entre recargas e invocações
+  return instance;
+}
 
-export const db = drizzle(sql, { schema });
+export const db = new Proxy({} as Db, {
+  get(_, prop) {
+    const real = getDb();
+    const value = Reflect.get(real, prop, real);
+    return typeof value === "function" ? value.bind(real) : value;
+  },
+});
+
 export { schema };
