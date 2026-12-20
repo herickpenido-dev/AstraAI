@@ -160,8 +160,45 @@ try {
   });
 
   await check("Módulo futuro é sinalizado como não ativo", async () => {
+    await page.goto(`${BASE}/agenda`);
+    await page.getByText("Previsto para a Fase 4").waitFor();
+  });
+
+  await check("Finanças: importação CSV com conferência (inválidas ficam de fora)", async () => {
+    await page.goto(`${BASE}/financas?aba=importar`);
+    await page.getByText("Ou cole o conteúdo do CSV").click();
+    await page.locator("textarea").fill(
+      "Data do Negócio;Tipo de Movimentação;Código de Negociação;Quantidade;Preço unitário;Taxas\n" +
+        "08/11/2026;Compra;TESTE3;10;20,00;0\n09/11/2026;Compra;FUND11;5;100,00;0\n10/11/2026;Transferência;TESTE3;1;1;0\n",
+    );
+    await page.getByRole("button", { name: "Analisar" }).click();
+    await page.getByText("2 válidas").waitFor();
+    await page.getByText("1 inválidas").waitFor();
+    await page.getByRole("button", { name: "Importar 2 linhas" }).click();
+    await page.getByText("2 linhas importadas").waitFor();
+  });
+
+  await check("Finanças: cotações manuais fecham o patrimônio (cálculo exato)", async () => {
     await page.goto(`${BASE}/financas`);
-    await page.getByText("Previsto para a Fase 3").waitFor();
+    await page.getByText("2 ativos estão sem cotação").waitFor();
+    for (const [sym, price] of [["TESTE3", "22"], ["FUND11", "98"]]) {
+      await page.getByRole("button", { name: `Atualizar cotação de ${sym}` }).click();
+      await page.getByLabel("Nova cotação").fill(price);
+      await page.getByRole("button", { name: "OK" }).click();
+      await page.getByRole("button", { name: `Atualizar cotação de ${sym}` }).waitFor();
+    }
+    // 10×22 + 5×98 = 710 em ativos; caixa = −700 (compras sem depósito) → patrimônio R$ 10,00
+    await page.getByText("Patrimônio total").locator("..").getByText("R$ 10,00").waitFor();
+    await page.getByText("Resultado não realizado").locator("..").getByText("R$ 10,00").waitFor();
+  });
+
+  await check("Finanças: modo privacidade oculta os valores", async () => {
+    await page.getByRole("button", { name: "Ocultar valores" }).click();
+    assert((await page.locator("html").getAttribute("data-privacy")) === "on", "privacidade não ativou");
+    await page.getByRole("button", { name: "Mostrar valores" }).click();
+    await shot("07-financas");
+    const data = await (await page.request.get(`${BASE}/api/export`)).json();
+    assert(data.financas?.holdings?.length === 2, "carteira ausente na exportação");
   });
 
   await check("Logout encerra a sessão", async () => {
@@ -209,7 +246,27 @@ try {
     await mp.goto(`${BASE}/chat`);
     await mp.getByText("Em que posso ajudar agora?").waitFor();
     if (SHOTS) await mp.screenshot({ path: `${SHOTS}/06-celular.png` });
+    await mp.goto(`${BASE}/financas`);
+    await mp.getByText("Patrimônio total").waitFor();
+    if (SHOTS) await mp.screenshot({ path: `${SHOTS}/08-financas-celular.png` });
     await m.close();
+  });
+
+  await check("App instalável no iPhone e no Mac (manifesto, ícones e metadados Apple)", async () => {
+    const anon = await browser.newContext();
+    const ap = await anon.newPage();
+    for (const [path, type] of [["/manifest.webmanifest", "manifest"], ["/apple-touch-icon.png", "image/png"], ["/icon-512.png", "image/png"], ["/sw.js", "javascript"], ["/offline.html", "text/html"]]) {
+      const res = await ap.request.get(`${BASE}${path}`);
+      assert(res.ok(), `${path} → ${res.status()} (deve ser público)`);
+      assert((res.headers()["content-type"] ?? "").includes(type), `${path} com tipo ${res.headers()["content-type"]}`);
+    }
+    const manifest = await (await ap.request.get(`${BASE}/manifest.webmanifest`)).json();
+    assert(manifest.display === "standalone" && manifest.icons.some((i) => i.sizes === "512x512"), "manifesto incompleto");
+    await ap.goto(`${BASE}/login`);
+    assert(await ap.locator("link[rel=apple-touch-icon]").count(), "falta apple-touch-icon");
+    assert(await ap.locator("meta[name=mobile-web-app-capable], meta[name=apple-mobile-web-app-capable]").count(), "falta meta de app");
+    assert((await ap.locator("meta[name=viewport]").getAttribute("content")).includes("viewport-fit=cover"), "falta viewport-fit");
+    await anon.close();
   });
 } catch {
   // o resultado já foi registrado; captura a tela do erro para diagnóstico

@@ -79,6 +79,9 @@ PostgreSQL 16 (Supabase/Neon/local) · pgvector disponível para a Fase 2
 | 006 | 16/12/2026 | Busca textual em vez de embeddings no MVP | Custo zero e sem provedor extra; a interface já prevê a busca semântica |
 | 007 | 16/12/2026 | `cacheComponents` do Next desativado; todas as rotas dinâmicas | App 100% privado: nada pode ser pré-renderizado |
 | 008 | 16/12/2026 | Fallback de recusa no servidor da Anthropic (`fallbacks: "default"`) | Se o modelo recusar por política, a própria API tenta um modelo alternativo |
+| 009 | 20/12/2026 | Carteira em um documento JSONB por usuário (`finance_states`) com revisão otimista | Reaproveita o núcleo puro da v0.5; importações atômicas; normalizar em tabelas quando houver cotações automáticas e histórico de preços |
+| 010 | 20/12/2026 | iOS e macOS via PWA (Safari → Adicionar à Tela de Início / ao Dock) antes de app nativo | Custo zero, sem conta Apple Developer, um único código; app nativo (Expo) só se notificações/recursos nativos exigirem |
+| 011 | 20/12/2026 | Service worker sem cache de páginas ou API | Dados financeiros e pessoais nunca ficam armazenados no aparelho |
 
 ## Estrutura do repositório
 

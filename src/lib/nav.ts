@@ -20,7 +20,7 @@ export const NAV: { section: string; items: NavItem[] }[] = [
     section: "Módulos",
     items: [
       { href: "/especialistas", label: "Especialistas", icon: "Sparkles", phase: 2 },
-      { href: "/financas", label: "Radar financeiro", icon: "LineChart", phase: 3 },
+      { href: "/financas", label: "Finanças", icon: "LineChart" },
       { href: "/agenda", label: "Agenda", icon: "CalendarDays", phase: 4 },
       { href: "/automacoes", label: "Automações", icon: "Workflow", phase: 4 },
       { href: "/integracoes", label: "Integrações", icon: "Plug", phase: 4 },

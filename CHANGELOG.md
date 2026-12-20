@@ -2,6 +2,22 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [0.2.0] — 20/12/2026
+### Adicionado
+- **Finanças** (código da v0.5 portado para TypeScript e integrado à AstraAI): carteira B3, internacional e cripto; operações; custo médio; resultado realizado e não realizado; caixa por moeda; proventos; câmbio manual; cotação manual por ativo com data; distribuição por mercado.
+- Importação CSV/TSV em duas etapas (conferência linha a linha → confirmação atômica), com detecção de duplicatas, modos “Adicionar” e “Reconstruir”, modelos para download e posições iniciais sem histórico.
+- Metas de alocação, distribuição do próximo aporte e simulador de juros compostos (cálculo no próprio aparelho).
+- Modo privacidade (oculta valores), exportação das operações em CSV e inclusão da carteira na exportação LGPD.
+- **App instalável no iPhone, iPad e Mac** (PWA): ícones PNG, metadados Apple, área segura (entalhe e barra inicial), atalhos, página “sem conexão”. O service worker não guarda dados pessoais em cache.
+- Testes: 28 unitários e 24 verificações ponta a ponta.
+
+### Alterado
+- Item de menu “Radar financeiro (F3)” substituído por “Finanças”, ativo.
+
+### Segurança
+- As posições reais que estavam fixas no código da v0.5 **não** foram trazidas: a carteira fica só no banco, ligada ao login.
+- Controle de concorrência (`rev`) impede que duas janelas sobrescrevam a carteira uma da outra.
+
 ## [0.1.0] — 16/12/2026
 ### Adicionado
 - Base do projeto: Next.js 16, TypeScript, Tailwind 4, Drizzle ORM, PostgreSQL 16.

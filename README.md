@@ -12,10 +12,19 @@ Assistente executiva pessoal, estratégica e proativa — com **identidade e mem
 - **Memória** em camadas, com controle do que a IA pode ver.
 - **Projetos** com contexto próprio.
 - **Controle de custos**, com limites diário e mensal.
+- **Finanças**: carteira no Brasil, exterior e cripto, importação CSV conferida, metas, aporte e simulador.
+- **Instalável no iPhone e no Mac** como aplicativo (ver abaixo).
 - Exportação e exclusão de dados (LGPD).
 - Modelos Claude Opus 5.5, Sonnet 5.5 e Haiku 5.5 pela API oficial da Anthropic.
 
 Sem chave de API, o app roda em **modo demonstração**: as respostas são simuladas, claramente sinalizadas e sem custo.
+
+## Instalar no iPhone, iPad e Mac
+O app precisa estar publicado em um endereço **https** (ex.: Vercel). Depois:
+- **iPhone/iPad:** abra o endereço no Safari → botão Compartilhar → **Adicionar à Tela de Início**.
+- **Mac (macOS Sonoma ou superior):** abra no Safari → menu Arquivo → **Adicionar ao Dock**.
+
+O app abre em tela cheia, com ícone próprio. Nenhum dado pessoal é guardado no aparelho.
 
 ## Rodar localmente
 

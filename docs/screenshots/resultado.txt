@@ -14,7 +14,11 @@
 ✅ 14. Consumo registra as chamadas
 ✅ 15. Exportação de dados (LGPD) sem segredos
 ✅ 16. Módulo futuro é sinalizado como não ativo
-✅ 17. Logout encerra a sessão
-✅ 18. Login exige senha + MFA (reutilização de código: ver teste unitário)
-✅ 19. Bloqueio após 5 senhas erradas
-✅ 20. Layout responsivo (celular)
+✅ 17. Finanças: importação CSV com conferência (inválidas ficam de fora)
+✅ 18. Finanças: cotações manuais fecham o patrimônio (cálculo exato)
+✅ 19. Finanças: modo privacidade oculta os valores
+✅ 20. Logout encerra a sessão
+✅ 21. Login exige senha + MFA (reutilização de código: ver teste unitário)
+✅ 22. Bloqueio após 5 senhas erradas
+✅ 23. Layout responsivo (celular)
+✅ 24. App instalável no iPhone e no Mac (manifesto, ícones e metadados Apple)

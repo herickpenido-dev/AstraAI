@@ -13,7 +13,9 @@ AstraAI: assistente executiva pessoal. Next.js 16 (App Router) full-stack, TypeS
 
 ## Regras do código
 - **Toda página protegida chama `requireUser()`**; toda rota de API usa `userFromRequest()`; toda consulta filtra por `userId`.
-- Server Actions ficam em `src/app/(app)/actions.ts` e `src/app/(auth)/actions.ts`, sempre validando com Zod.
+- Server Actions ficam em `src/app/(app)/actions.ts`, `src/app/(app)/financas/actions.ts` e `src/app/(auth)/actions.ts`, sempre validando com Zod.
+- Finanças: lógica pura em `src/lib/finance/` (testada em `tests/unit/finance.test.ts`); persistência só por `updateFinance()`.
+- Service worker (`public/sw.js`) nunca guarda páginas ou respostas de API em cache.
 - Chaves e segredos só em `src/lib/env.ts` (servidor). Nunca usar `NEXT_PUBLIC_` para segredos.
 - Novos provedores de IA: implementar `AIProvider` (`src/lib/ai/types.ts`) e registrar em `registry.ts`. Preços só em `pricing.ts`.
 - Conteúdo externo ou do usuário que entra no prompt passa por `escapeXml` e vai delimitado por tags.

@@ -160,7 +160,7 @@ export function ChatView({
         </div>
       </div>
 
-      <div className="border-t border-line bg-night/80 px-4 py-4 backdrop-blur sm:px-6">
+      <div className="border-t border-line bg-night/80 px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] backdrop-blur sm:px-6">
         <form
           className="mx-auto flex max-w-3xl items-end gap-2 rounded-2xl border border-line-strong bg-deep/80 p-2 focus-within:border-electric/60"
           onSubmit={(e) => {

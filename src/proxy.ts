@@ -19,5 +19,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|icon.svg|manifest.webmanifest|favicon.ico).*)"],
+  // Arquivos públicos do app instalável (ícones, manifesto, service worker e página offline) não exigem login.
+  matcher: ["/((?!_next/static|_next/image|icon.svg|icon-192.png|icon-512.png|icon-maskable-512.png|apple-touch-icon.png|manifest.webmanifest|sw.js|offline.html|favicon.ico).*)"],
 };

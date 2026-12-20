@@ -3,7 +3,6 @@
 Legenda: 🔴 bloqueante · 🟠 importante · 🟢 desejável · 👤 depende do proprietário
 
 ## Agora (Fase 1.1)
-- [ ] 👤🔴 Criar repositório privado no GitHub para o código (o ambiente de desenvolvimento é temporário).
 - [ ] 👤🔴 Criar conta na Anthropic Console, gerar `ANTHROPIC_API_KEY` e definir limite de gasto.
 - [ ] 🔴 Testar o chat com a chave real: streaming, cache, custo registrado, alternância Opus → Sonnet.
 - [ ] 👤🟠 Criar projeto no Supabase (região São Paulo) e na Vercel.
@@ -14,11 +13,16 @@ Legenda: 🔴 bloqueante · 🟠 importante · 🟢 desejável · 👤 depende d
 - [ ] 🟠 Rodar Semgrep/Claude Security antes da publicação.
 - [ ] 🟢 Título de conversa iniciada por `/lembrar` mais legível.
 - [ ] 🟢 Registrar o custo parcial quando o usuário interrompe uma resposta.
-- [ ] 🟢 Ícones PNG para o PWA no iOS (`apple-touch-icon`).
+- [ ] 🟠 Cotações automáticas (B3 via brapi.dev; internacionais e cripto por provedor licenciado) — 👤 chave do provedor.
+- [ ] 🟠 Câmbio automático (PTAX do Banco Central) e histórico de câmbio por operação.
+- [ ] 🟠 Astra lê a carteira no chat (contexto financeiro, só leitura, valores calculados pelo código).
+- [ ] 🟢 Importar XLSX e notas de corretagem em PDF.
 
 ## Próximo (Fase 2)
 Ver ROADMAP.md.
 
 ## Concluído
+- [x] Repositório no GitHub (herickpenido-dev/AstraAI) — 20/12/2026.
+- [x] Finanças v0.2 (núcleo da v0.5 portado) e app instalável no iPhone/Mac — 20/12/2026.
 - [x] Análise crítica, PRD, arquitetura, custos e mapa de telas (16/12/2026).
 - [x] MVP funcional com 11 testes unitários e 20 verificações ponta a ponta aprovadas.

@@ -40,6 +40,21 @@ body {
     radial-gradient(900px 500px at -10% 110%, rgb(67 123 255 / 0.05), transparent 60%);
   background-attachment: fixed;
   min-height: 100dvh;
+  /* iPhone em paisagem: conteúdo longe do entalhe (notch). */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* App instalado (iPhone/Mac): sem seleção acidental de interface e sem "puxar para atualizar" elástico. */
+@media (display-mode: standalone) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Modo privacidade: oculta valores financeiros (alternado pela Astra em Finanças). */
+html[data-privacy="on"] [data-privacy] {
+  filter: blur(7px);
 }
 
 ::selection {

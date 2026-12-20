@@ -1,6 +1,7 @@
 import {
   pgTable, pgEnum, uuid, text, timestamp, boolean, integer, numeric, real, jsonb, index, uniqueIndex,
 } from "drizzle-orm/pg-core";
+import type { FinanceState } from "@/lib/finance/core";
 
 const ts = (name: string) => timestamp(name, { withTimezone: true });
 const created = () => ts("created_at").notNull().defaultNow();
@@ -124,3 +125,13 @@ export const auditLog = pgTable("audit_log", {
   ip: text("ip"),
   createdAt: created(),
 }, (t) => [index("audit_user_idx").on(t.userId, t.createdAt)]);
+
+// ── Finanças ───────────────────────────────────────────────────────
+// Carteira inteira em um documento por usuário: as importações são atômicas
+// (tudo ou nada) e `rev` impede que duas abas sobrescrevam uma à outra.
+export const financeStates = pgTable("finance_states", {
+  userId: uuid("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
+  state: jsonb("state").$type<FinanceState>().notNull(),
+  rev: integer("rev").notNull().default(0),
+  updatedAt: updated(),
+});

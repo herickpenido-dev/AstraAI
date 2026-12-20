@@ -31,11 +31,12 @@ export async function GET(request: Request) {
   let payload: Record<string, unknown> = { formato: "astraai-export-v1", exportadoEm: new Date().toISOString(), memories };
 
   if (!onlyMemories) {
-    const [settings, projects, conversations, usage] = await Promise.all([
+    const [settings, projects, conversations, usage, finance] = await Promise.all([
       db.select().from(schema.userSettings).where(eq(schema.userSettings.userId, user.id)),
       db.select().from(schema.projects).where(eq(schema.projects.userId, user.id)),
       db.select().from(schema.conversations).where(eq(schema.conversations.userId, user.id)),
       db.select().from(schema.usageEvents).where(eq(schema.usageEvents.userId, user.id)).orderBy(desc(schema.usageEvents.createdAt)),
+      db.select({ state: schema.financeStates.state }).from(schema.financeStates).where(eq(schema.financeStates.userId, user.id)),
     ]);
     const ids = conversations.map((c) => c.id);
     const msgs = ids.length
@@ -48,6 +49,7 @@ export async function GET(request: Request) {
       projects,
       conversations: conversations.map((c) => ({ ...c, messages: msgs.filter((m) => m.conversationId === c.id) })),
       usage,
+      financas: finance[0]?.state ?? null,
     };
   }
 

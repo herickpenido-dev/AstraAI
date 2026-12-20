@@ -19,5 +19,5 @@ export function PageHeader({
 }
 
 export function PageShell({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
-  return <div className={`mx-auto w-full px-4 py-8 sm:px-8 ${narrow ? "max-w-3xl" : "max-w-6xl"}`}>{children}</div>;
+  return <div className={`mx-auto w-full px-4 pt-8 pb-[calc(2rem+env(safe-area-inset-bottom))] sm:px-8 ${narrow ? "max-w-3xl" : "max-w-6xl"}`}>{children}</div>;
 }

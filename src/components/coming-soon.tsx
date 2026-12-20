@@ -7,12 +7,6 @@ export const MODULES: Record<string, { title: string; phase: number; summary: st
     summary: "Variações da Astra com conhecimento, ferramentas e permissões próprias, mantendo a mesma identidade e memória.",
     items: ["Astra Invest", "Astra Pastoral", "Astra Theology", "Astra Health", "Astra Legal", "Astra Business", "Astra Creative", "Astra Dev", "Seleção automática ou manual", "Colaboração entre especialistas"],
   },
-  financas: {
-    title: "Radar financeiro",
-    phase: 3,
-    summary: "Carteira consolidada com cálculos determinísticos; a IA interpreta e explica, mas nunca inventa preços ou saldos.",
-    items: ["Inserção manual e importação de planilhas", "Patrimônio em R$ e US$", "Rentabilidade e benchmarks", "Dividendos e preço médio", "Exposição setorial, geográfica e cambial", "Alertas e lista de observação", "Integração somente leitura com a IBKR"],
-  },
   agenda: {
     title: "Agenda",
     phase: 4,
