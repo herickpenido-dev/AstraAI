@@ -7,6 +7,7 @@ Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versiona
 - Pronto para publicação: migração versionada (`drizzle/0000_inicial.sql`), script `scripts/migrate.mjs` executado a cada deploy (`vercel-build`), região São Paulo (`vercel.json`) e guia passo a passo em `docs/DEPLOY.md`.
 
 ### Corrigido
+- Migração com diagnóstico em português (senha, porta, endereço, usuário do pooler), sem exibir a senha.
 - O build da Vercel falhava ao exigir `APP_ENCRYPTION_KEY` e `SETUP_TOKEN` durante a compilação: a conexão com o banco agora é aberta só na primeira consulta.
 
 ### Segurança
