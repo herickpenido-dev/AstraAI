@@ -2,6 +2,13 @@
 
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) · Versionamento semântico.
 
+## [0.2.1] — 20/12/2026
+### Adicionado
+- Pronto para publicação: migração versionada (`drizzle/0000_inicial.sql`), script `scripts/migrate.mjs` executado a cada deploy (`vercel-build`), região São Paulo (`vercel.json`) e guia passo a passo em `docs/DEPLOY.md`.
+
+### Segurança
+- Toda tabela recebe RLS sem políticas e perde as permissões dos papéis `anon`/`authenticated`: a API pública do Supabase não acessa os dados. Verificado com as 24 verificações ponta a ponta sobre um banco migrado.
+
 ## [0.2.0] — 20/12/2026
 ### Adicionado
 - **Finanças** (código da v0.5 portado para TypeScript e integrado à AstraAI): carteira B3, internacional e cripto; operações; custo médio; resultado realizado e não realizado; caixa por moeda; proventos; câmbio manual; cotação manual por ativo com data; distribuição por mercado.

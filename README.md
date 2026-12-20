@@ -20,7 +20,7 @@ Assistente executiva pessoal, estratégica e proativa — com **identidade e mem
 Sem chave de API, o app roda em **modo demonstração**: as respostas são simuladas, claramente sinalizadas e sem custo.
 
 ## Instalar no iPhone, iPad e Mac
-O app precisa estar publicado em um endereço **https** (ex.: Vercel). Depois:
+O app precisa estar publicado em um endereço **https** — siga o passo a passo em [`docs/DEPLOY.md`](docs/DEPLOY.md). Depois:
 - **iPhone/iPad:** abra o endereço no Safari → botão Compartilhar → **Adicionar à Tela de Início**.
 - **Mac (macOS Sonoma ou superior):** abra no Safari → menu Arquivo → **Adicionar ao Dock**.
 

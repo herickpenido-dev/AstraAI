@@ -5,8 +5,7 @@ Legenda: 🔴 bloqueante · 🟠 importante · 🟢 desejável · 👤 depende d
 ## Agora (Fase 1.1)
 - [ ] 👤🔴 Criar conta na Anthropic Console, gerar `ANTHROPIC_API_KEY` e definir limite de gasto.
 - [ ] 🔴 Testar o chat com a chave real: streaming, cache, custo registrado, alternância Opus → Sonnet.
-- [ ] 👤🟠 Criar projeto no Supabase (região São Paulo) e na Vercel.
-- [ ] 🟠 Gerar migrações versionadas (`pnpm db:generate`) antes do primeiro deploy.
+- [ ] 👤🔴 Publicar seguindo `docs/DEPLOY.md` (contas Supabase + Vercel e variáveis de ambiente).
 - [ ] 🟠 Códigos de recuperação do MFA (10 códigos de uso único, com hash).
 - [ ] 🟠 Backup diário: `pg_dump` criptografado via GitHub Actions para armazenamento privado.
 - [ ] 🟠 Rate limit por IP no login (borda).
